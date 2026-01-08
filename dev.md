@@ -6,12 +6,13 @@ Device manager mainly used to mount filesystems.
 Device manager can be get using `getDeviceManager`
 ~~~
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
+await pNode.init();
 const dev=pNode.getDeviceManager()
 ~~~
-- `dev.mount(fstab:Fstab):Promise<void>`
-   - mounts Filesystem. the parameter `fstab` may contain: 
-      - `fsType` File system type, see below.
+- `dev.mount(mountPoint: string, fsType: string, options:any={}):Promise<void>`
+   - mounts Filesystem
       - `mountPoint` mountPoint path in string
+      - `fsType` File system type, see below.
       - `options` other options, dependes on `fsType`
    - returns Promise that resolves on mount.
 - `dev.unmount(mountPoint:string):Promise<boolean>`
