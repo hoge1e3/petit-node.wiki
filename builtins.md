@@ -1,7 +1,8 @@
 # Built-in modules
 
 These path can be imported/required from user programs in virtual file system.
-Eg
+
+Example: [Run in codepen](https://codepen.io/hoge1e3/pen/pvbbJpe?editors=1010)
 ~~~js
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 await pNode.boot({
