@@ -8,8 +8,8 @@ These path can be import/required from user programs in virtual file system.
 
 ## Utility modules
 [note] These modules are provided as long as petit-node itself depending these libraries, it may be removed on further version up
-- "pnode:jszip": JSZip,
-- "pnode:espree": espree,
+- `"pnode:jszip"`: JSZip,
+- `"pnode:espree"`: espree,
 
 ## node.js compatible libraries or polyfills
 
