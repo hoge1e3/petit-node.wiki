@@ -76,3 +76,22 @@ console.log(count);count++;
 fs.writeFileSync("/idb/test.txt",count+"");
 document.body.innerHTML=count;
 ~~~
+
+This is much smarter. Using `fs.promises`:
+~~~
+import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
+await pNode.init();
+const dev=pNode.getDeviceManager();
+await dev.mount("/idb", "idb", {dbName: "my-idb",lazy:2});
+console.log("Mounted idb");
+const fs=await pNode.importModule("fs");
+let count;
+try {
+    count=await fs.promises.readFile("/idb/test.txt");
+} catch(e) {
+    count=0;
+}
+console.log(count);count++;
+await fs.promises.writeFile("/idb/test.txt",count+"");
+document.body.innerHTML=count;
+~~~
