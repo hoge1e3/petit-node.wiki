@@ -71,7 +71,8 @@ try {
 if(!fs.existsSync("/idb/test.txt")) {
     fs.writeFileSync("/idb/test.txt","0");
 }
-let count=Number(fs.readFileSync("/idb/test.txt","utf-8"))+1;
+let count=Number(fs.readFileSync("/idb/test.txt","utf-8"));
+console.log(count);count++;
 fs.writeFileSync("/idb/test.txt",count+"");
 document.body.innerHTML=count;
 ~~~
