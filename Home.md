@@ -20,7 +20,7 @@ Welcome to the petit-node wiki!
 - pNode.importModule(path, base)
    - import ES module from vitrual file system
    - `path` is either npm package path or file path of the module
-   - `base` is required if `path` is not a absolute file path.
+   - `base` is required if `path` is neither absolute file path nor path for [built-in module](builtins).
    - Return value is a promise of imported module object.
    - if the file content of module (or of depending modules) are changed, it is reloaded when import again
    - if there is ES modules that dependes on commonJS modules, they automatically "require"s.
