@@ -15,7 +15,7 @@ Welcome to the petit-node wiki!
       - `main` 
          - Specifies file(*.js) or directory(contains package.json) path of module which is automatically loaded
       - `fstab`
-         - Specifies fils system table, See devicemanager sections
+         - Specifies fils system table, See [devicemanager](dev) sections
       - `init` A function called on boot, the argument object has `FS` object in [@hoge1e3/sfile](https://www.npmjs.com/package/@hoge1e3/sfile). If the return value is file object, petit-node imports the file.
 - pNode.importModule(path, base)
    - import ES module from vitrual file system
@@ -28,3 +28,9 @@ Welcome to the petit-node wiki!
    - like pNode.importModule(path, base) but `f` is a file object of [@hoge1e3/sfile](https://www.npmjs.com/package/@hoge1e3/sfile)
 - pNode.require(path, base) / pNode.require(f) 
    - import CommonJS module in same manners in importModule.
+- pNode.getDeviceManager()
+   - gets [devicemanager](dev)
+- pNode.addAlias(path, value)
+   - Add built-in module. It allows from codes from 
+   - `import * as value from "path";`  
+- pNode.addAliases(aliases)
