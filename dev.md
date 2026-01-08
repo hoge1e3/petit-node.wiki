@@ -8,11 +8,13 @@ Device manager can be get using `getDeviceManager`
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 const dev=pNode.getDeviceManager()
 ~~~
-- `dev.mount(fstab:Fstab)`
+- `dev.mount(fstab:Fstab):Promise<void>`
    - mounts Filesystem. the parameter `fstab` may contain: 
       - `fsType` File system type, see below.
       - `mountPoint` mountPoint path in string
-- `dev.unmount(mountPoint:string)`
+- `dev.unmount(mountPoint:string):Promise<boolean>`
+   - Unmounts Filesystem from `mountPoint`
+   - Returns `true` if unmount successfully, otherwise (The specified `mountPoint` in not a mount point) returns `false`  
 - `dev.df(): FileSystem[]`
 
 ## Supoorted filesystems
