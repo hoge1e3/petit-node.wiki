@@ -2,7 +2,7 @@
 
 Welcome to the petit-node wiki!
 
-## petit-node API(Full version)
+## petit-node API(In details)
 
 - pNode.boot(options)
    - Initialize petit-node
@@ -33,3 +33,4 @@ Welcome to the petit-node wiki!
 - pNode.addAlias(path, value)
    - Add built-in module. It allows import `value` from codes in virtual files using `import * as value from "path";`  
 - pNode.addAliases(aliases)
+   - Add built-in modules where alias is an object with `{ key:value }`.
