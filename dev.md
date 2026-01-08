@@ -48,7 +48,8 @@ const dev=pNode.getDeviceManager()
     - 1: Load all contents, but The return value of `mount` resolves immediately before all content is loaded
     - 2: Do not load all contents until first access of the mountPoint(or its subdirectories)
     - If lazy level is 1 or 2 and loading is not completed, the synchronous access failed with exceptions. 
-       - The thrown exception object contains `retryPromise` field that resolves on load complete
+       - The thrown exception object contains `retryPromise` field that resolves on load complete.
+       - The asynchronous access like `fs.promises.readFile` automatically wait for load complete.
 
 ### Example of "lazy" mount
 ~~~
