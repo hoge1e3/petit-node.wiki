@@ -12,9 +12,11 @@ const dev=pNode.getDeviceManager()
    - mounts Filesystem. the parameter `fstab` may contain: 
       - `fsType` File system type, see below.
       - `mountPoint` mountPoint path in string
+      - `options` other options, dependes on `fsType`
+   - returns Promise that resolves on mount.
 - `dev.unmount(mountPoint:string):Promise<boolean>`
    - Unmounts Filesystem from `mountPoint`
-   - Returns `true` if unmount successfully, otherwise (The specified `mountPoint` in not a mount point) returns `false`  
+   - Returns Promise of `true` if unmount successfully, otherwise (The specified `mountPoint` in not a mount point) returns `false`  
 - `dev.df(): FileSystem[]`
 
 ## Supoorted filesystems
@@ -35,7 +37,19 @@ const dev=pNode.getDeviceManager()
    - There is no size limit (Except limitations OS/Device/Storage).
    - Originally, IndexeDB not Supports synchronous access. But node.js fs library should allow synchronous access like `fs.readFileSync`, The filesystem load all contents to memory on mount, See options of IndexedDB
 
-# Options for IndexedDB
+## Options for IndexedDB
 
-- `lazy` lazy level, only available in IndexedDB, see below.  
+- when `fsType` is `idb`, the following options field should/may be specified
+  - `dbName` Required. Database name. 
+  - `lazy` lazy level.
+    - 0: eagar mount. 
 
+### Example of "lazy" mount
+~~~
+import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
+const dev=pNode.getDeviceManager();
+await dev.mount({
+   mountPoint:"/idb", fsType:"idb", options:{dbName: "my-idb",lazy:2}},
+});
+
+~~~
