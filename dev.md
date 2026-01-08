@@ -4,7 +4,7 @@ Device manager mainly used to mount filesystems.
 
 ## Methods
 Device manager can be get using `getDeviceManager`
-~~~
+~~~js
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 await pNode.init();
 const dev=pNode.getDeviceManager()
@@ -52,12 +52,12 @@ const dev=pNode.getDeviceManager()
        - The asynchronous access like `fs.promises.readFile` automatically wait for load complete.
 
 ### Example of "lazy" mount
-~~~
+~~~js
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 await pNode.init();
 const dev=pNode.getDeviceManager();
 await dev.mount("/idb", "idb", {dbName: "my-idb",lazy:2});
-console.log("Mounted idb");
+// Lazy mount: /idb is not yet loaded from my-idb
 const fs=await pNode.importModule("fs");
 try {
     fs.existsSync("/idb/test.txt");
@@ -78,7 +78,7 @@ document.body.innerHTML=count;
 ~~~
 
 This is much smarter. Using `fs.promises`:
-~~~
+~~~js
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 await pNode.init();
 const dev=pNode.getDeviceManager();
