@@ -43,14 +43,34 @@ const dev=pNode.getDeviceManager()
 - when `fsType` is `idb`, the following options field should/may be specified
   - `dbName` Required. Database name. 
   - `lazy` lazy level.
-    - 0: eagar mount. 
+    - 0: Eagar mount. Load all contents into memory to ensure synchronous access(like fs.readFileSync). 
+        - The return value of `mount` resolves after load complete, if the contents is large it takes a time
+    - 1: Load all contents, but The return value of `mount` resolves immediately before all content is loaded
+    - 2: Do not load all contents until first access of the mountPoint(or its subdirectories)
+    - If lazy level is 1 or 2 and loading is not completed, the synchronous access failed with exceptions. 
+       - The thrown exception object contains `retryPromise` field that resolves on load complete
 
 ### Example of "lazy" mount
 ~~~
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
+await pNode.init();
 const dev=pNode.getDeviceManager();
-await dev.mount({
-   mountPoint:"/idb", fsType:"idb", options:{dbName: "my-idb",lazy:2}},
-});
-
+await dev.mount("/idb", "idb", {dbName: "my-idb",lazy:2});
+console.log("Mounted idb");
+const fs=await pNode.importModule("fs");
+try {
+    fs.existsSync("/idb/test.txt");
+} catch(e) {
+    // Throws exections on first access
+    console.error(e);
+    // Wait for mount complete
+    await e.retryPromise;
+}
+// Now /idb/ is availabe!
+if(!fs.existsSync("/idb/test.txt")) {
+    fs.writeFileSync("/idb/test.txt","0");
+}
+let count=Number(fs.readFileSync("/idb/test.txt","utf-8"))+1;
+fs.writeFileSync("/idb/test.txt",count+"");
+document.body.innerHTML=count;
 ~~~
