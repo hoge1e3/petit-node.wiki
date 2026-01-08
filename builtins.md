@@ -8,7 +8,7 @@ The following paths can be imported/required from user programs in virtual file 
 - `"pnode:dev"`: [device manager](dev)
 
 ## Utility modules
-[note] These modules are provided as long as petit-node itself depending these libraries, it may be removed on further version up
+These modules are provided as long as petit-node itself depending on these libraries. They may be removed on further version up.
 - `"pnode:jszip"`: JSZip,
 - `"pnode:espree"`: espree,
 
