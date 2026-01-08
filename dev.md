@@ -2,6 +2,16 @@
 
 Device manager mainly used to mount filesystems.
 
+## Methods
+Device manager can be get using `getDeviceManager`
+~~~
+import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
+const dev=pNode.getDeviceManager()
+~~~
+- dev.mount(fstab:Fstab)
+- dev.unmount(mountPoint:string)
+- dev.df(): FileSystem[]
+
 ## Supoorted filesystems
 
 - localStorage( fsType:"localStorage" )
