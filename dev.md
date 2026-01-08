@@ -15,6 +15,7 @@ const dev=pNode.getDeviceManager()
       - `fsType` File system type, see below.
       - `options` other options, dependes on `fsType`
    - returns Promise that resolves on mount.
+   - Instead of call `mount`, You can set [fstab](fstab) on boot.
 - `dev.unmount(mountPoint:string):Promise<boolean>`
    - Unmounts Filesystem from `mountPoint`
    - Returns Promise of `true` if unmount successfully, otherwise (The specified `mountPoint` in not a mount point) returns `false`  
