@@ -31,6 +31,5 @@ Welcome to the petit-node wiki!
 - pNode.getDeviceManager()
    - gets [devicemanager](dev)
 - pNode.addAlias(path, value)
-   - Add built-in module. It allows from codes from 
-   - `import * as value from "path";`  
+   - Add built-in module. It allows import `value` from codes in virtual files Using, `import * as value from "path";`  
 - pNode.addAliases(aliases)
