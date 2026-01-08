@@ -8,9 +8,12 @@ Device manager can be get using `getDeviceManager`
 import * as pNode from "https://esm.sh/petit-node@1.6.9/dist/index.js";
 const dev=pNode.getDeviceManager()
 ~~~
-- dev.mount(fstab:Fstab)
-- dev.unmount(mountPoint:string)
-- dev.df(): FileSystem[]
+- `dev.mount(fstab:Fstab)`
+   - mounts Filesystem. the parameter `fstab` may contain: 
+      - `fsType` File system type, see below.
+      - `mountPoint` mountPoint path in string
+- `dev.unmount(mountPoint:string)`
+- `dev.df(): FileSystem[]`
 
 ## Supoorted filesystems
 
@@ -29,3 +32,8 @@ const dev=pNode.getDeviceManager()
    - File content is preserved when browser is reloaded
    - There is no size limit (Except limitations OS/Device/Storage).
    - Originally, IndexeDB not Supports synchronous access. But node.js fs library should allow synchronous access like `fs.readFileSync`, The filesystem load all contents to memory on mount, See options of IndexedDB
+
+# Options for IndexedDB
+
+- `lazy` lazy level, only available in IndexedDB, see below.  
+
