@@ -37,5 +37,5 @@ Welcome to the petit-node wiki!
 - pNode.loadedModules():ModuleCache
    - get all loaded(imported or required) modules
    - The return value (ModuleCache) has following Map objects
-      - `byPath`: The key is file path, the value is the Module object.
-      - `byURL`: The key is blobURL for generated code, the value is the Module object.
+      - `byPath`: The key is file path, the value is the [CompiledModule](CompiledModule).
+      - `byURL`: The key is blobURL for generated code, the value is the [CompiledModule](CompiledModule).
