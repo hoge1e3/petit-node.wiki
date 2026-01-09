@@ -20,6 +20,7 @@ const dev=pNode.getDeviceManager()
    - Unmounts Filesystem from `mountPoint`
    - Returns Promise of `true` if unmount successfully, otherwise (The specified `mountPoint` in not a mount point) returns `false`  
 - `dev.df(): FileSystem[]`
+- `dev.loadFstab(): Promise<void>`
 
 ## Supoorted filesystems
 
