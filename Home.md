@@ -26,11 +26,16 @@ Welcome to the petit-node wiki!
    - if there is ES modules that dependes on commonJS modules, they automatically "require"s.
 - pNode.importModule(f)
    - like pNode.importModule(path, base) but `f` is a file object of [@hoge1e3/sfile](https://www.npmjs.com/package/@hoge1e3/sfile)
-- pNode.require(path, base) / pNode.require(f) 
+- `pNode.require(path, base)` / pNode.require(f) 
    - import CommonJS module in same manners in importModule.
-- pNode.getDeviceManager()
+- `pNode.getDeviceManager():DeviceManager`
    - gets [devicemanager](dev)
-- pNode.addAlias(path, value)
+- `pNode.addAlias(path:string, value:any)`
    - Add built-in module. It allows import `value` from codes in virtual files using `import * as value from "path";`  
 - pNode.addAliases(aliases)
    - Add built-in modules where alias is an object with `{ key:value }`.
+- pNode.loadedModules():ModuleCache
+   - get all loaded(imported or required) modules
+   - The return value (ModuleCache) has following Map objects
+      - `byPath`: The key is file path, the value is the Module object.
+      - `byURL`: The key is blobURL for generated code, the value is the Module object.
